@@ -5,149 +5,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Max Scherr's Website</title>
-    <link rel="preconnect" href="https://f005.backblazeb2.com">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <link rel="stylesheet" href="style.css">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://maxscherr.com/">
     <meta property="og:title" content="Max Scherr's Website">
     <meta property="og:image" content="https://maxscherr.com/thumbs/site-thumb.jpg">
-
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://maxscherr.com/">
     <meta property="twitter:title" content="Max Scherr's Website">
     <meta property="twitter:image" content="https://maxscherr.com/thumbs/site-thumb.jpg">
-    <script>
-        function updateDynamicFavicon() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            const ctx = canvas.getContext('2d');
 
-            // 1. Choose a random shape and color
-            const shapes = ['circle', 'square', 'triangle', 'rectangle'];
-            const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
-            const randomColor = `hsl(${Math.random() * 360}, 70%, 50%)`; // Random bright color
-
-            ctx.fillStyle = randomColor;
-
-            // 2. Draw the selected shape
-            if (randomShape === 'circle') {
-                ctx.beginPath();
-                ctx.arc(32, 32, 30, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (randomShape === 'square') {
-                ctx.fillRect(4, 4, 56, 56);
-            } else if (randomShape === 'rectangle') {
-                ctx.fillRect(4, 16, 56, 32);
-            } else if (randomShape === 'triangle') {
-                ctx.beginPath();
-                ctx.moveTo(32, 4);  // Top
-                ctx.lineTo(60, 60); // Bottom Right
-                ctx.lineTo(4, 60);  // Bottom Left
-                ctx.closePath();
-                ctx.fill();
-            }
-
-            // 3. Update the favicon link in the HTML
-            let link = document.querySelector("link[rel~='icon']");
-            if (!link) {
-                link = document.createElement('link');
-                link.rel = 'icon';
-                document.head.appendChild(link);
-            }
-            link.href = canvas.toDataURL();
-        }
-
-        // Run the function as soon as the page loads
-        window.onload = updateDynamicFavicon;
-    </script>
+    <link rel="preconnect" href="https://f005.backblazeb2.com">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4"></script>
 </head>
 
 <body>
     <div id="loading-screen" class="hidden"></div>
-
     <div id="overlay"></div>
 
-    <!-- Social Buttons -->
     <a href="https://instagram.com/maxscherr" target="_blank" class="social-btn" id="insta-btn">
         <img src="assets/icons/instagram.svg" alt="Instagram">
     </a>
-
     <a href="mailto:work@maxscherr.com" class="social-btn" id="email-btn">
         <img src="assets/icons/email.svg" alt="Email">
     </a>
 
-    <!-- Return to Form button -->
-    <button id="return-btn" onclick="toggleLayout()">Lose Form</button>
-
-    <!-- Hidden Easter Egg Message -->
+    <button id="return-btn">Lose Form</button>
     <div id="easter-egg-msg" class="easter-egg-msg">congrats</div>
 
-    <div class="gallery">
+    <!-- Filled from content.js -->
+    <div class="gallery"></div>
 
-        <div class="item" onclick="focusMe(this)">
-            <img src="photos/optimized/godard-1.jpg" alt="Artwork">
-            <div class="caption">Max Scherr replicating the iconic image of Jean-Luc Godard in the year 2025</div>
-        </div>
-
-        <div class="item" onclick="focusMe(this)">
-            <img src="photos/optimized/blinmondo-3.jpg" alt="Artwork">
-            <div class="caption">Oleg Blinov replicating the iconic image of Jean-Paul Belmondo in the year 2025</div>
-        </div>
-
-        <div class="item" onclick="loadAndFocus(this, 'essays/return-to-form.txt')">
-            <div class="essay-box">
-                <h2 class="essay-title">"Return to Form"</h2>
-                <p class="essay-content"></p>
-            </div>
-        </div>
-
-        <div class="item film-item"
-            data-video-src="https://f005.backblazeb2.com/file/maxscherr-com/b4f-teaser-m3u8/index.m3u8"
-            onclick="loadFilm(this)">
-            <img src="thumbs/b4f-teaser-thumb.gif" class="thumbnail">
-            <div class="video-container"></div>
-            <div class="caption">BORIS 4 FREEDOM, a trailer for a feature film from the year 2026</div>
-        </div>
-
-        <div class="item film-item"
-            data-video-src="https://f005.backblazeb2.com/file/maxscherr-com/hodge-podge-h264-m3u8/index.m3u8"
-            onclick="loadFilm(this)">
-            <img src="thumbs/hodge-podge-teaser-thumb.gif" class="thumbnail">
-            <div class="video-container"></div>
-            <div class="caption">Hodge-Podge, a short film from the year 2025</div>
-        </div>
-
-        <div class="item film-item"
-            data-video-src="https://f005.backblazeb2.com/file/maxscherr-com/volna-m3u8/index.m3u8"
-            onclick="loadFilm(this)">
-            <img src="thumbs/volna-thumb.gif" class="thumbnail">
-            <div class="video-container"></div>
-            <div class="caption">Daite Tank (!) - Volna, a music video from the year 2019</div>
-        </div>
-
-        <div class="item" onclick="focusMe(this)">
-            <img src="photos/optimized/b4f-poster-1.jpg" alt="Artwork">
-            <div class="caption">BORIS 4 FREEDOM, a principal poster for a feature film from the year 2026</div>
-        </div>
-
-        <div class="item" onclick="focusMe(this)">
-            <img src="photos/optimized/cacti.jpg" alt="Artwork">
-            <div class="caption">Two cacti in Joshua Tree</div>
-        </div>
-
-        <div class="item" onclick="focusMe(this)">
-            <img src="photos/optimized/alcatraz.jpg" alt="Artwork">
-            <div class="caption">Prison is life</div>
-        </div>
-
-    </div>
-
+    <script src="content.js"></script>
     <script src="script.js"></script>
 </body>
 

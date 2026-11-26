@@ -1,39 +1,40 @@
-/* 1. FONT SETUP */
+/* =========================================================================
+   maxscherr.com
+   Rules are in cascade order; several later rules intentionally override
+   earlier ones, so move things with care.
+   ========================================================================= */
+
+/* 1. FONTS */
 @font-face {
     font-family: 'Gotham';
-    /* If your file is .otf, use format('opentype'). If .ttf, use format('truetype') */
     src: url('assets/fonts/Gotham-Bold.TTF') format('truetype');
     font-weight: 700;
 }
 
 @font-face {
     font-family: 'Gotham';
-    /* Do the same for the Medium weight */
     src: url('assets/fonts/Gotham-Medium.otf') format('opentype');
     font-weight: 500;
 }
 
-/* 2. GENERAL LAYOUT */
+/* 2. PAGE */
 body {
     background-color: white;
     margin: 0;
     font-family: 'Gotham', sans-serif;
     overflow: hidden;
-    /* Prevent scroll on desktop (physics mode) */
     width: 100%;
     height: 100vh;
-    touch-action: none;
-    /* Helps prevent default touch actions like scroll/zoom on some mobile browsers */
+    touch-action: none; /* no browser scroll/zoom gestures while things float */
 }
 
-/* Fix for mobile horizontal scroll */
 html,
 body {
     overflow-x: hidden;
-    position: fixed;
-    /* Lock body in place */
+    position: fixed; /* lock the page in place */
 }
 
+/* Dims everything behind an opened item; click it to close */
 #overlay {
     display: none;
     position: fixed;
@@ -41,8 +42,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.98);
-    /* Near white for gallery feel */
+    background: rgba(255, 255, 255, 0.85);
     z-index: 500;
     cursor: zoom-out;
 }
@@ -57,24 +57,18 @@ body {
     height: 100%;
 }
 
-/* 3. ITEM STYLES */
-/* Bouncy Hover Effect for media */
+/* 3. ITEMS (lost-form mode defaults) */
 .item img,
 .item video,
 .essay-box {
-    /* transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); Standard bouncy */
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    /* More pronounced pop */
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* bouncy pop */
 }
 
-/* Apply scale on hover ONLY on devices that support hover */
 @media (hover: hover) {
-
     .item:not(.is-focused):hover img,
     .item:not(.is-focused):hover video,
     .item:not(.is-focused):hover .essay-box {
         transform: scale(1.08);
-        /* Slightly bigger */
     }
 }
 
@@ -82,8 +76,7 @@ body {
     position: absolute;
     cursor: pointer;
     z-index: 1;
-    transition: transform 0.5s ease, top 0.5s ease, left 0.5s ease, opacity 0.5s ease;
-    opacity: 0;
+    opacity: 0; /* hidden until a layout places it */
 }
 
 .item img,
@@ -116,63 +109,13 @@ body {
     margin-top: 20px;
 }
 
-/* 4. ANIMATIONS */
-@keyframes float1 {
-
-    0%,
-    100% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(30px, 40px);
-    }
-}
-
-@keyframes float2 {
-
-    0%,
-    100% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(-40px, 20px);
-    }
-}
-
-.item:nth-child(odd) {
-    animation: float1 10s infinite ease-in-out;
-}
-
-.item:nth-child(even) {
-    animation: float2 13s infinite ease-in-out;
-}
-
-/* Floating Social Buttons override */
+/* Social buttons join the physics in lost-form mode */
 .social-btn.floating {
     position: absolute !important;
-    animation: float1 10s infinite ease-in-out;
     z-index: 50;
-    /* Ensure they mix with items but below focused */
 }
 
-.social-btn.floating:nth-child(even) {
-    animation: float2 13s infinite ease-in-out;
-}
-
-/* 5. FOCUS STATE (The Big View) */
-.item.is-focused {
-    animation: none !important;
-    position: fixed;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    z-index: 1000;
-    opacity: 1 !important;
-}
-
-/* Ensure images/videos grow to fit the screen */
+/* 4. OPENED ITEM */
 .item.is-focused img,
 .item.is-focused video {
     max-width: 85vw;
@@ -180,17 +123,8 @@ body {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
 }
 
-.item.is-focused .essay-box {
-    max-width: 600px;
-}
-
-.item.is-focused .essay-content {
-    display: block;
-}
-
 .video-container {
-    display: none;
-    /* Hidden until loadFilm is called */
+    display: none; /* shown when a film is opened */
     width: 100%;
 }
 
@@ -198,7 +132,7 @@ body {
     display: block;
 }
 
-/* Return to Form button */
+/* 5. TOP BUTTONS */
 #return-btn {
     position: fixed;
     top: 18px;
@@ -209,24 +143,17 @@ body {
     color: #fff;
     border: none;
     padding: 15px 20px;
-    /* Larger padding */
     font-weight: 700;
     font-size: 1.1rem;
-    /* Larger text */
     text-transform: uppercase;
-    /* Capitalize */
     cursor: pointer;
     border-radius: 3px;
     font-family: 'Gotham', sans-serif;
     transition: background-color 0.3s ease;
-    /* Smooth color transition */
     text-align: center;
-    /* Centralize text */
     white-space: nowrap;
-    /* Prevent wrapping */
 }
 
-/* Social Buttons */
 .social-btn {
     position: fixed;
     top: 18px;
@@ -251,133 +178,91 @@ body {
 .social-btn img {
     width: 30px;
     height: 30px;
-    filter: invert(1);
-    /* Make icons white if they are black. Assuming SVGs are black or use simple shape */
+    filter: invert(1); /* black icons -> white */
     display: block;
 }
 
 #insta-btn {
     left: 18px;
-    /* Opposite side (Top Left) */
 }
 
 #email-btn {
     right: 18px;
-    /* Top Right */
 }
 
-/* Grid / column layout for "Return to Form" state */
-/* Grid / column layout for "Return to Form" state */
-/* Grid / column layout for "Return to Form" state */
+/* 6. FORM MODE (justified grid; row heights are set by script.js) */
 .gallery.return-to-form {
     display: flex;
     flex-direction: column;
-    /* Stack for scrolling safety */
-    /* Removed center justify/align to prevent top clipping */
     height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
-    /* Prevent horizontal scroll */
-    padding-top: 120px;
-    /* Safe buffer from fixed top buttons */
-    padding-bottom: 60px;
+    padding: 120px 20px 60px; /* top clears the fixed buttons */
     box-sizing: border-box;
-    padding-left: 20px;
-    padding-right: 20px;
 }
 
 .grid-container {
-    /* Flex Layout - Organic Packing (Cloud/Blob shape) */
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    /* Center items horizontally */
     align-items: flex-end;
-    /* Align items to BOTTOM of row so they sit on the next row */
-    gap: 12px;
-    /* Tight consistent gap */
+    gap: 12px; /* keep in sync with GRID_GAP in script.js */
     width: 100%;
     max-width: 100%;
-    /* Ensure it doesn't exceed parent */
-    /* Constrain width to force a "chunkier" cloud shape */
     margin: auto;
-    /* Vertically center safely (if space) */
 }
 
-/* Base item style in grid */
-/* Base item style in grid */
 .gallery.return-to-form .item {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    /* Remove !important from transform so hover effects can work, but default to none */
-    transform: none;
+    transform: none; /* not !important, so hover can scale */
     animation: none !important;
     opacity: 1 !important;
     margin: 0;
     z-index: 1;
-    /* Base layer */
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* Bouncy */
-
-    /* Let items define their own size, but constrain slightly so they pack well */
     width: auto;
     height: auto;
     flex: 0 0 auto;
-
     background: transparent;
     overflow: visible;
     display: block;
 }
 
-/* Ensure hovered items pop to the front (BUT NOT IF FOCUSED) - HOVER ONLY */
 @media (hover: hover) {
     .gallery.return-to-form .item:not(.is-focused):hover {
         z-index: 100 !important;
         transform: scale(1.05);
-        /* Bouncy pop */
     }
 }
 
-/* Make content preserve aspect ratio but limit size so they pack nicely */
-/* Make content preserve aspect ratio but limit size so they pack nicely */
 .gallery.return-to-form .item img,
 .gallery.return-to-form .item video {
     display: block;
     width: auto;
-    /* Height will be calculated by JS for smart layout */
     height: auto;
     max-width: 100%;
-    /* Ensure they don't overflow screen width */
     object-fit: contain;
-    /* or cover if you want them full, but user said 'raw resolution' */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    /* Subtle floaty shadow */
 }
 
-/* Adjust essay box for grid */
+/* In the grid the essay is just its title, no card */
 .gallery.return-to-form .essay-box {
     background: transparent;
-    /* Invisible tile as requested */
     box-shadow: none;
-    /* No shadow/outline */
     border: none;
     padding: 0 50px;
-    /* Significant side padding to separate text from neighbors */
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     width: auto;
-    /* Let JS determine width/height via flex/inline-style if needed, or natural width */
     max-width: none;
-    /* Override global max-width constraint causing clipping */
     box-sizing: border-box;
-    /* ensure padding is inside height */
 }
 
-/* Expanded Essay Style - override grid transparency */
-/* Expanded Essay Style - override grid transparency GLOBAL */
+/* 7. OPENED ESSAY (both modes) */
 .item.is-focused .essay-box {
     background: #fff !important;
     width: 90vw !important;
@@ -391,14 +276,11 @@ body {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
     border-radius: 4px;
     cursor: default;
-    /* Text cursor */
 }
 
-/* Ensure title inside expanded essay looks good */
 .item.is-focused .essay-title {
     margin-bottom: 30px;
     white-space: normal !important;
-    /* Allow wrapping in full view */
     font-size: 2em;
     font-weight: bold;
     border-bottom: 1px solid #eee;
@@ -414,33 +296,30 @@ body {
     opacity: 1;
 }
 
-/* Ensure essay titles don't wrap in grid mode */
-.gallery.return-to-form .essay-box h2,
-/* Assuming h2 based on common patterns, check index.html if needed */
-.gallery.return-to-form .essay-title {
+/* Grid essay title. Its specificity also beats the opened-essay title rules above
+   for size/margin, which is how an essay opened from the grid currently looks. */
+.gallery.return-to-form .essay-box .essay-title {
     white-space: nowrap;
     font-size: 2rem;
-    /* Ensure it's legible but fits */
     margin: 0;
     line-height: 1;
 }
 
-/* Focus override - Pop out! */
+/* 8. OPENED ITEM POSITION (both modes): centered on screen */
 .item.is-focused,
 .gallery.return-to-form .item.is-focused {
+    animation: none !important;
+    opacity: 1 !important;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     margin: auto !important;
-    transform: none !important;
-    /* FLIP animation target */
+    transform: none !important; /* the FLIP animation's end state */
     width: fit-content;
     height: fit-content;
     z-index: 2000;
-
-    /* Center text/image relative to each other */
     display: flex !important;
     flex-direction: column;
     justify-content: center;
@@ -454,7 +333,7 @@ body {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
 }
 
-/* 7. CAPTIONS */
+/* 9. CAPTIONS (only shown on an opened item) */
 .caption {
     display: none;
     margin-top: 20px;
@@ -463,7 +342,6 @@ body {
     text-align: center;
     color: #000;
     max-width: 85vw;
-    /* Ensure text is legible on color background */
     text-shadow: 0 1px 4px rgba(255, 255, 255, 0.5);
 }
 
@@ -479,56 +357,44 @@ body {
     }
 }
 
-/* 8. MOBILE OPTIMIZATION */
+/* 10. MOBILE */
 @media (max-width: 768px) {
-
-    /* Thumbnail / Small States */
     .item img,
     .item video {
         max-width: 140px;
-        /* Reduce size to allow movement */
     }
 
     .essay-box {
         max-width: 120px;
-        /* Reduce size */
         padding: 15px;
-        /* Reduce padding */
     }
 
     .essay-title {
         font-size: 1rem;
-        /* Reduce text size */
     }
 
-    /* FOCUSED / EXPANDED STATES */
     .item.is-focused .essay-box {
         box-sizing: border-box !important;
-        /* Ensure padding is included in width */
         width: 90vw !important;
-        /* Use almost full width on mobile */
         max-width: none !important;
         height: auto !important;
         max-height: 80vh !important;
         padding: 20px !important;
-        /* Further reduce padding */
         overflow-y: auto !important;
     }
 
     .item.is-focused .essay-title {
         font-size: 1.2rem !important;
-        /* Smaller title */
         margin-bottom: 10px;
     }
 
     .item.is-focused .essay-content {
         font-size: 0.95rem !important;
-        /* Readable body text */
         line-height: 1.4;
     }
 }
 
-/* 9. EASTER EGG MESSAGE */
+/* 11. EASTER EGG */
 .easter-egg-msg {
     position: fixed;
     top: 50%;
@@ -538,7 +404,6 @@ body {
     font-weight: 700;
     color: #000;
     pointer-events: none;
-    /* Let clicks pass through if needed, though usually nothing behind it */
     z-index: 500;
     opacity: 0;
     transition: opacity 1s ease;
@@ -550,7 +415,7 @@ body {
     opacity: 1;
 }
 
-/* 10. LOADING SCREEN */
+/* 12. GREETING SCREEN (first visit per session) */
 #loading-screen {
     position: fixed;
     top: 0;
