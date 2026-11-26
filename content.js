@@ -17,4 +17,5 @@ const CONTENT = [
   { type: "photo", src: "photos/b4f-poster-1.jpg", caption: "BORIS 4 FREEDOM, a principal poster for a feature film from the year 2026" },
   { type: "photo", src: "photos/cacti.jpg", caption: "Two cacti in Joshua Tree" },
   { type: "photo", src: "photos/alcatraz.jpg", caption: "Prison is life" },
+  { type: "essay", title: "Playground", file: "essays/playground.txt" },
 ];
