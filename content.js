@@ -18,4 +18,8 @@ const CONTENT = [
   { type: "photo", src: "photos/cacti.jpg", caption: "Two cacti in Joshua Tree" },
   { type: "photo", src: "photos/alcatraz.jpg", caption: "Prison is life" },
   { type: "essay", title: "Playground", file: "essays/playground.txt" },
+  { type: "photo", src: "photos/berlin-2026.jpg", caption: "Berlin, obviously" },
+  { type: "photo", src: "photos/modestovs-2026.jpg", caption: "What is love? Moskva." },
+  { type: "photo", src: "photos/metrograph-2026-1.jpg", caption: "Stars in the making. Boris premiere." },
+  { type: "photo", src: "photos/metrograph-2026-2.jpg", caption: "Are we underground yet?" },
 ];
