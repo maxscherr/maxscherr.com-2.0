@@ -17,23 +17,6 @@
     font-weight: 500;
 }
 
-/* Essay body text. Free URW version, see assets/fonts/nimbus-sans/README.txt */
-@font-face {
-    font-family: 'Nimbus Sans';
-    src: url('assets/fonts/nimbus-sans/NimbusSans-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Nimbus Sans';
-    src: url('assets/fonts/nimbus-sans/NimbusSans-Italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
 /* 2. PAGE */
 body {
     background-color: white;
@@ -121,7 +104,7 @@ body {
 
 .essay-content {
     display: none;
-    font-family: 'Nimbus Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Lora', Georgia, serif;
     font-weight: 400;
     line-height: 1.6;
     margin-top: 20px;
