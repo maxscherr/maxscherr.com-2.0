@@ -280,6 +280,7 @@ body {
 }
 
 .item.is-focused .essay-title {
+    text-align: center;
     margin-bottom: 30px;
     white-space: normal !important;
     font-size: 2em;
