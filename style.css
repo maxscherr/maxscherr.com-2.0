@@ -82,7 +82,7 @@ body {
 .item img,
 .item video {
     display: block;
-    max-width: 280px;
+    max-width: calc(280px * var(--lost-scale, 1)); /* --lost-scale shrinks items when there are many (script.js) */
     height: auto;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
 }
@@ -90,15 +90,15 @@ body {
 .essay-box {
     background: #fff;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    padding: 30px;
-    max-width: 250px;
+    padding: calc(30px * var(--lost-scale, 1));
+    max-width: calc(250px * var(--lost-scale, 1));
     border-radius: 4px;
 }
 
 .essay-title {
     margin: 0;
     font-weight: 700;
-    font-size: 1.4rem;
+    font-size: calc(1.4rem * var(--lost-scale, 1));
     text-transform: uppercase;
 }
 
@@ -362,16 +362,16 @@ body {
 @media (max-width: 768px) {
     .item img,
     .item video {
-        max-width: 140px;
+        max-width: calc(140px * var(--lost-scale, 1));
     }
 
     .essay-box {
-        max-width: 120px;
-        padding: 15px;
+        max-width: calc(120px * var(--lost-scale, 1));
+        padding: calc(15px * var(--lost-scale, 1));
     }
 
     .essay-title {
-        font-size: 1rem;
+        font-size: calc(1rem * var(--lost-scale, 1));
     }
 
     .item.is-focused .essay-box {

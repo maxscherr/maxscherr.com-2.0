@@ -422,6 +422,25 @@ function arrangeGrid() {
         .then(calculateJustifiedLayout);
 }
 
+// With lots of work on the site, full-size items fill the screen and can't move.
+// Shrink them all evenly so together they cover about LOST_FILL of the screen.
+const LOST_FILL = 0.22;      // share of the screen the items should cover
+const LOST_MIN_SCALE = 0.4;  // never smaller than this, so things stay readable
+
+function fitItemsToScreen() {
+    gallery.style.setProperty('--lost-scale', 1);
+    void gallery.offsetWidth; // force reflow so sizes are measured at full size
+
+    const items = Array.from(gallery.querySelectorAll('.item'));
+    const itemsArea = items.reduce((sum, item) => sum + item.offsetWidth * item.offsetHeight, 0);
+    const screenArea = window.innerWidth * window.innerHeight;
+    if (!itemsArea) return;
+
+    const scale = Math.min(1, Math.max(LOST_MIN_SCALE, Math.sqrt(LOST_FILL * screenArea / itemsArea)));
+    gallery.style.setProperty('--lost-scale', scale.toFixed(3));
+    void gallery.offsetWidth; // reflow again so physics bodies get the new sizes
+}
+
 function loseForm() {
     startDiscoMode();
     closeAll();
@@ -447,7 +466,7 @@ function loseForm() {
     }
 
     gallery.classList.remove('return-to-form');
-    void gallery.offsetWidth; // force reflow so sizes are right before physics starts
+    fitItemsToScreen();
     startPhysics();
 }
 
