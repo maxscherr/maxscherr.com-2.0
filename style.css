@@ -104,8 +104,7 @@ body {
 
 .essay-content {
     display: none;
-    font-family: 'Lora', Georgia, serif;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.6;
     margin-top: 20px;
 }
@@ -373,6 +372,21 @@ body {
 
     .essay-title {
         font-size: calc(1rem * var(--lost-scale, 1));
+    }
+
+    /* Long essay titles wrap in the grid instead of running off the screen */
+    .gallery.return-to-form .item {
+        max-width: 100%;
+    }
+
+    .gallery.return-to-form .essay-box {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .gallery.return-to-form .essay-box .essay-title {
+        white-space: normal;
+        line-height: 1.1;
     }
 
     .item.is-focused .essay-box {
