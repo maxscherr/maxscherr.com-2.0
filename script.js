@@ -39,6 +39,11 @@ function el(tag, className, props = {}) {
     return Object.assign(node, props);
 }
 
+// Each essay has its own link: maxscherr.com/#<file name without .txt>
+function essaySlug(file) {
+    return file.split('/').pop().replace(/\.txt$/, '');
+}
+
 function buildItem(entry) {
     const item = el('div', 'item');
 
@@ -57,6 +62,7 @@ function buildItem(entry) {
             el('p', 'essay-content'),
         );
         item.append(box);
+        item.dataset.essay = essaySlug(entry.file);
         item.addEventListener('click', () => loadEssay(item, entry.file));
     }
 
@@ -117,8 +123,10 @@ function drawRandomFavicon() {
 }
 
 window.addEventListener('load', () => {
+    const linkedEssay = location.hash.slice(1); // read before arrangeGrid clears it
     drawRandomFavicon();
     arrangeGrid();
+    if (linkedEssay) openEssayFromLink(linkedEssay);
     randomizeButtonColors();
     setupSocialButtons();
 
@@ -130,6 +138,7 @@ window.addEventListener('load', () => {
 });
 
 returnBtn.addEventListener('click', toggleLayout);
+window.addEventListener('hashchange', () => openEssayFromLink(location.hash.slice(1)));
 overlay.addEventListener('click', () => closeAll());
 
 window.addEventListener('resize', () => {
@@ -198,6 +207,12 @@ async function loadEssay(item, filePath) {
         }
     }
     focusMe(item);
+    history.replaceState(null, '', '#' + item.dataset.essay);
+}
+
+function openEssayFromLink(slug) {
+    const item = slug && Array.from(gallery.querySelectorAll('.item')).find(i => i.dataset.essay === decodeURIComponent(slug));
+    if (item) item.click();
 }
 
 function findBody(element) {
@@ -304,6 +319,8 @@ function closeAll(except = null) {
     });
 
     overlay.classList.remove('active');
+    // Drop the essay link from the address bar once nothing's open
+    if (location.hash && !(except && except.dataset.essay)) history.replaceState(null, '', location.pathname + location.search);
     document.querySelectorAll('.social-btn, #return-btn').forEach(b => b.style.opacity = '');
 
     checkEasterEgg();
