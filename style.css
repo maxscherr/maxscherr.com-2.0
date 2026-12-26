@@ -104,7 +104,8 @@ body {
 
 .essay-content {
     display: none;
-    font-weight: 500;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
     line-height: 1.6;
     margin-top: 20px;
 }

@@ -22,4 +22,5 @@ const CONTENT = [
   { type: "photo", src: "photos/modestovs-2026.jpg", caption: "What is love? Moskva." },
   { type: "photo", src: "photos/metrograph-2026-1.jpg", caption: "Stars in the making. Boris premiere." },
   { type: "photo", src: "photos/metrograph-2026-2.jpg", caption: "Are we underground yet?" },
+  { type: "essay", title: "Ruminations on the End of the World", file: "essays/ruminations-on-the-end-of-the-world.txt" },
 ];
